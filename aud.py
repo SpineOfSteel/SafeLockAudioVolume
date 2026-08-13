@@ -4,8 +4,11 @@ import comtypes
 from pycaw.pycaw import AudioUtilities
 from pycaw.callbacks import MMNotificationClient
 
-def set_windows_volume_safely(percentage):
+def set_windows_volume_safely():    
+    percentage = 15 # SET DEFAULT VOLUME HERE
+
     """Instantly logs details, mutes system, sets volume slider, and unmutes safely."""
+    
     try:
         comtypes.CoInitialize()
         
@@ -40,16 +43,16 @@ class AudioDeviceNotificationClient(MMNotificationClient):
     def OnDeviceStateChanged(self, device_id, new_state):
         if new_state == 1: # DEVICE_STATE_ACTIVE
             print("\n[ALERT] Hardware connection state changed to ACTIVE!")
-            set_windows_volume_safely(15)
+            set_windows_volume_safely()
 
     def OnDeviceAdded(self, device_id):
         print("\n[ALERT] New audio device registered by Windows!")
-        set_windows_volume_safely(15)
+        set_windows_volume_safely()
 
     def OnDefaultDeviceChanged(self, flow, role, default_device_id):
         if flow == 0:  # eRender (Playback/Speakers)
             print("\n[ALERT] Windows Default Playback Device Switched!")
-            set_windows_volume_safely(15)
+            set_windows_volume_safely()
 
 # Initialize COM for the main application thread
 comtypes.CoInitialize()
