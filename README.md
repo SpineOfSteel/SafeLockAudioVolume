@@ -3,9 +3,11 @@ Suppress annoying (and dangerous) system defaulting 100% volume by Windows Sound
 
 ## requirements
 
-pip install pycaw comtypes
+`pip install pycaw comtypes`
 
-python aud.py
+download/clone this repo
+
+open cmd and run `python aud.py`
 
 ## default
 
@@ -17,13 +19,15 @@ Tested on Win 10 and 11
 
 Instead of placing a aud.py Python file in the Startup folder, you can create a Batch (.bat) file that runs your script and then pauses.
 - Open Notepad (or your favorite text editor).
-- Paste the following  into it:
-  ''' @echo off
+- Paste the following:
+```
+@echo off
 python "C:\path\to\your\aud.py"
-pause '''
-
+pause
+```
  - Be sure to replace C:\path\to\your\aud.py with the actual absolute path to your file).
- - Save the file, but change the file extension to .bat (for example: run_my_script.bat). Ensure "Save as type" is set to All Files (.) so it doesn't accidentally save as a .txt file.
- - Press Win + R, type shell:startup, and hit Enter.Move your new .bat file (or a shortcut to it) into this Startup folder.
+ - Save the file and change the file extension to .bat (for example: run_my_script.bat).
+ - Ensure "Save as type" is set to All Files (.) so it doesn't accidentally save as a .txt file.
+ - Press Win + R, type shell:startup, and hit Enter. Move your new .bat file (or a shortcut to it) into this Startup folder.
 
 
